@@ -32,3 +32,28 @@ def calculate_flat(tokens: list) -> float:
         tokens = new_tokens
 
     return tokens[0]
+
+def calculate(tokens: list) -> float:
+    tokens = tokens.copy()
+
+    while ")" in tokens:
+        end = tokens.index(")")
+        start = -1
+
+        for i in range(end):
+            if tokens[i] == "(":
+                start = i
+
+        if start == -1:
+            raise ValueError("Missing opening parenthesis")
+
+        if start + 1 == end:
+            raise ValueError("Empty parentheses")
+
+        result = calculate_flat(tokens[start + 1:end])
+        tokens[start:end + 1] = [result]
+
+    if "(" in tokens:
+        raise ValueError("Missing closing parenthesis")
+
+    return calculate_flat(tokens)
