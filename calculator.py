@@ -3,6 +3,7 @@ from operators import OPERATORS, calculate_operation
 
 def calculate_flat(tokens: list) -> float:
     tokens = handle_minus(tokens)
+    tokens = handle_unary(tokens)
 
     if not tokens or len(tokens) % 2 == 0:
         raise ValueError("Expected a number or a complete expression")
@@ -104,5 +105,39 @@ def handle_minus(tokens: list) -> list:
 
         result.append(number)
         i += 1
+
+    return result
+
+def handle_unary(tokens: list) -> list:
+
+    result = []
+    i = 0
+
+    while i < len(tokens):
+        token = tokens[i]
+
+        if token == "~":
+            if i + 1 >= len(tokens) or not isinstance(tokens[i + 1], (int, float)):
+                raise ValueError("Expected a number after ~")
+
+            number = tokens[i + 1]
+            operator_info = OPERATORS[token]
+            operation = operator_info[2]
+            answer = operation(number)
+            result.append(answer)
+            i += 2
+
+        elif token in ("!", "#"):
+            if not result or not isinstance(result[-1], (int, float)):
+                raise ValueError("Expected a number before operator")
+
+            number = result.pop()
+            operation = OPERATORS[token][2]
+            result.append(operation(number))
+            i += 1
+
+        else:
+            result.append(token)
+            i += 1
 
     return result
