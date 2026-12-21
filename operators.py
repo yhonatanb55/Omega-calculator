@@ -13,7 +13,7 @@ OPERATORS = {
     "#": (6, "postfix"),
 }
 
-git add operators.py
+
 
 def calculate_operation(num1, operator, num2):
     if operator not in OPERATORS or OPERATORS[operator][1] != "binary":
