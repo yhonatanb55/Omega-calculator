@@ -2,6 +2,8 @@ from operators import OPERATORS, calculate_operation
 
 
 def calculate_flat(tokens: list) -> float:
+    tokens = handle_minus(tokens)
+
     if not tokens or len(tokens) % 2 == 0:
         raise ValueError("Expected a number or a complete expression")
 
@@ -57,3 +59,50 @@ def calculate(tokens: list) -> float:
         raise ValueError("Missing closing parenthesis")
 
     return calculate_flat(tokens)
+
+def handle_minus(tokens: list) -> list:
+    result = []
+    i = 0
+
+    while i < len(tokens):
+        if tokens[i] != "-":
+            result.append(tokens[i])
+            i += 1
+            continue
+
+        count = 0
+
+        while i < len(tokens) and tokens[i] == "-":
+            count += 1
+            i += 1
+
+        if not result:
+            if i == len(tokens) or not isinstance(tokens[i], (int, float)):
+                raise ValueError("Invalid unary minus")
+
+            if count % 2 == 1:
+                result.extend([0, "-"])
+
+            continue
+
+        previous = result[-1]
+
+        if isinstance(previous, (int, float)) or previous in ("!", "#"):
+            result.append("-")
+            count -= 1
+
+        if count == 0:
+            continue
+
+        if i == len(tokens) or not isinstance(tokens[i], (int, float)):
+            raise ValueError("Expected a number after minus")
+
+        number = tokens[i]
+
+        if count % 2 == 1:
+            number = -number
+
+        result.append(number)
+        i += 1
+
+    return result
