@@ -14,10 +14,7 @@ def sum_digits(number):
         raise ValueError("Digit sum requires a positive number")
     result = 0
 
-    if number % 1 == 0:
-        number_str = str(int(number))
-    else:
-        number_str = format(number, ".15g")
+    number_str = str(number)
     number_str = number_str.split("e")[0]
 
     for char in number_str:
