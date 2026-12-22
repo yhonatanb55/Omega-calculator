@@ -1,4 +1,5 @@
 def factorial(number):
+    """Calculate the factorial of a non-negative integer"""
     if number < 0 or number % 1 != 0:
         raise ValueError("Factorial requires a non-negative integer")
 
@@ -10,6 +11,7 @@ def factorial(number):
     return result
 
 def sum_digits(number):
+    """Calculate the sum of the digits of a positive number"""
     if number <= 0:
         raise ValueError("Digit sum requires a positive number")
     result = 0
@@ -42,6 +44,7 @@ OPERATORS = {
 
 
 def calculate_operation(num1, operator, num2):
+    """Apply a binary operator to two numbers"""
     if operator not in OPERATORS or OPERATORS[operator][1] != "binary":
         raise ValueError("Expected a binary operator")
 

@@ -2,6 +2,7 @@ from operators import OPERATORS, calculate_operation
 
 
 def calculate_flat(tokens: list) -> float:
+    """Calculate an expression without parentheses"""
     tokens = handle_minus(tokens)
     tokens = handle_unary(tokens)
 
@@ -37,6 +38,7 @@ def calculate_flat(tokens: list) -> float:
     return tokens[0]
 
 def calculate(tokens: list) -> float:
+    """Solve the innermost parentheses first"""
     tokens = tokens.copy()
 
     while ")" in tokens:
@@ -62,6 +64,7 @@ def calculate(tokens: list) -> float:
     return calculate_flat(tokens)
 
 def handle_minus(tokens: list) -> list:
+    """Handle subtraction, unary minus and negative signs"""
     result = []
     i = 0
 
@@ -109,6 +112,7 @@ def handle_minus(tokens: list) -> list:
     return result
 
 def handle_unary(tokens: list) -> list:
+    """Apply unary operators from left to right"""
 
     result = []
     i = 0

@@ -3,6 +3,7 @@ from calculator import calculate
 
 
 def main():
+    """Read and calculate expressions until the user enters exit"""
     while True:
         expression = input("Enter an expression or exit: ")
 

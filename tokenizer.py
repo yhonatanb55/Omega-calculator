@@ -2,6 +2,7 @@ from operators import OPERATORS
 
 
 def tokenize(expression: str) -> list:
+    """Convert the expression into a list of tokens"""
     tokens = []
     current_number = ""
 
