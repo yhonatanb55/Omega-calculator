@@ -16,7 +16,6 @@ def tokenize(expression: str) -> list:
                 raise ValueError("Invalid decimal number")
             current_number += char
 
-
         elif char in OPERATORS or char in "()":
             if current_number:
                 tokens.append(float(current_number))

@@ -33,11 +33,11 @@ def test_invalid_expression(expression):
     ("2+-2^2", 6),
     ("5--3", 8)
 ])
-
 def test_simple_expression(expression, expected):
     tokens = tokenize(expression)
     result = calculate(tokens)
     assert result == pytest.approx(expected)
+
 
 @pytest.mark.parametrize("expression, expected", [
     ("2 + --(3 + 4) * 2^2 - 6/3 + 10", 38),

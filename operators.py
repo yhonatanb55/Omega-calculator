@@ -10,6 +10,7 @@ def factorial(number):
 
     return result
 
+
 def sum_digits(number):
     """Calculate the sum of the digits of a positive number"""
     if number <= 0:
@@ -40,7 +41,6 @@ OPERATORS = {
     "!": (6, "postfix", factorial),
     "#": (6, "postfix", sum_digits),
 }
-
 
 
 def calculate_operation(num1, operator, num2):

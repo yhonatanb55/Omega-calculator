@@ -37,6 +37,7 @@ def calculate_flat(tokens: list) -> float:
 
     return tokens[0]
 
+
 def calculate(tokens: list) -> float:
     """Solve the innermost parentheses first"""
     tokens = tokens.copy()
@@ -62,6 +63,7 @@ def calculate(tokens: list) -> float:
         raise ValueError("Missing closing parenthesis")
 
     return calculate_flat(tokens)
+
 
 def handle_minus(tokens: list) -> list:
     """Handle subtraction, unary minus and negative signs"""
@@ -111,6 +113,7 @@ def handle_minus(tokens: list) -> list:
 
     return result
 
+
 def handle_unary(tokens: list) -> list:
     """Apply unary operators from left to right"""
 
@@ -121,7 +124,10 @@ def handle_unary(tokens: list) -> list:
         token = tokens[i]
 
         if token == "~":
-            if i + 1 >= len(tokens) or not isinstance(tokens[i + 1], (int, float)):
+            if (
+                    i + 1 >= len(tokens)
+                    or not isinstance(tokens[i + 1], (int, float))
+            ):
                 raise ValueError("Expected a number after ~")
 
             number = tokens[i + 1]
