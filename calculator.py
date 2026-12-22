@@ -93,7 +93,7 @@ def handle_minus(tokens: list) -> list:
 
         previous = result[-1]
 
-        if isinstance(previous, (int, float)) or previous in ("!", "#"):
+        if isinstance(previous, (int, float)) or (OPERATORS[previous][1] == "postfix"):
             result.append("-")
             count -= 1
 
@@ -123,12 +123,12 @@ def handle_unary(tokens: list) -> list:
     while i < len(tokens):
         token = tokens[i]
 
-        if token == "~":
+        if token in OPERATORS and OPERATORS[token][1] == "prefix":
             if (
                     i + 1 >= len(tokens)
                     or not isinstance(tokens[i + 1], (int, float))
             ):
-                raise ValueError("Expected a number after ~")
+                raise ValueError(f"Expected a number after {token}")
 
             number = tokens[i + 1]
             operator_info = OPERATORS[token]
@@ -137,7 +137,7 @@ def handle_unary(tokens: list) -> list:
             result.append(answer)
             i += 2
 
-        elif token in ("!", "#"):
+        elif token in OPERATORS and OPERATORS[token][1] == "postfix":
             if not result or not isinstance(result[-1], (int, float)):
                 raise ValueError("Expected a number before operator")
 
